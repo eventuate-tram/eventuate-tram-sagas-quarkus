@@ -1,20 +1,24 @@
 version: 2.1
 orbs:
-  eventuate-gradle-build-and-test: "eventuate_io/eventuate-gradle-build-and-test@0.2.9"
+  eventuate-gradle-build-and-test: "eventuate_io/eventuate-gradle-build-and-test@0.2.10"
 workflows:
   version: 2.1
   build-test-and-deploy:
     jobs:
       - eventuate-gradle-build-and-test/build-and-test:
+          java_version_to_install: "17"
           name: build-and-test-mysql
           script: ./build-and-test-all-mysql.sh
       - eventuate-gradle-build-and-test/build-and-test:
+          java_version_to_install: "17"
           name: build-and-test-mssql
           script: ./build-and-test-all-mssql.sh
       - eventuate-gradle-build-and-test/build-and-test:
+          java_version_to_install: "17"
           name: build-and-test-postgres
           script: ./build-and-test-all-postgres.sh
       - eventuate-gradle-build-and-test/build-and-test:
+          java_version_to_install: "17"
           name: deploy-artifacts
           context:
             - publish
