@@ -1,9 +1,9 @@
 package io.eventuate.tram.sagas.quarkus.inmemory;
 
-import io.eventuate.common.inmemorydatabase.EventuateDatabaseScriptSupplier;
+import io.eventuate.common.database.inmemorydatabase.EventuateDatabaseScriptSupplier;
 
-import javax.inject.Named;
-import javax.inject.Singleton;
+import jakarta.inject.Named;
+import jakarta.inject.Singleton;
 import java.util.Collections;
 
 @Singleton

@@ -1,6 +1,6 @@
 services:
   zookeeper:
-    image: eventuateio/eventuate-zookeeper:$EVENTUATE_COMMON_VERSION
+    image: eventuateio/eventuate-zookeeper:${EVENTUATE_COMMON_ZOOKEEPER_VERSION}
     ports:
       - 2181:2181
     environment:
@@ -35,11 +35,13 @@ services:
     ports:
       - "8099:8080"
     depends_on:
-      - mssql
-      - kafka
-      - zookeeper
+      # The mssql container serves connections while it is still running its schema scripts.
+      # The CDC caches the events table's primary key column on its first poll, so it must not
+      # start until 4.setup-db-id.sql has replaced the event_id primary key with the id column.
+      mssql:
+        condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate
+      SPRING_DATASOURCE_URL: jdbc:sqlserver://mssql:1433;databaseName=eventuate;encrypt=true;trustServerCertificate=true
       SPRING_DATASOURCE_USERNAME: sa
       SPRING_DATASOURCE_PASSWORD: Eventuate123!
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.microsoft.sqlserver.jdbc.SQLServerDriver

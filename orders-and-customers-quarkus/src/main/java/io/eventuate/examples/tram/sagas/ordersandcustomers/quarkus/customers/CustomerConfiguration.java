@@ -7,7 +7,7 @@ import io.eventuate.tram.commands.consumer.CommandDispatcher;
 import io.eventuate.tram.sagas.common.SagaLockManager;
 import io.eventuate.tram.sagas.participant.SagaCommandDispatcherFactory;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class CustomerConfiguration {

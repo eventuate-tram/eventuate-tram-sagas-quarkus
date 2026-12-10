@@ -6,8 +6,8 @@ import io.eventuate.tram.messaging.consumer.MessageConsumer;
 import io.eventuate.tram.sagas.testing.SagaParticipantChannels;
 import io.eventuate.tram.sagas.testing.SagaParticipantStubManager;
 
-import javax.enterprise.inject.Instance;
-import javax.inject.Singleton;
+import jakarta.enterprise.inject.Instance;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class SagaParticipantStubManagerConfiguration {

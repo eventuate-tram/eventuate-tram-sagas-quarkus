@@ -1,12 +1,13 @@
 
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 apply plugin: SetEventuateDatabasePlugin
 
 dependencies {
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
     testImplementation project(":orders-and-customers-quarkus")
 
     testImplementation "io.eventuate.common:eventuate-common-quarkus-jdbc-test-configuration:$eventuateCommonQuarkusVersion"
