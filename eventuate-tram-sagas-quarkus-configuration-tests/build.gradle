@@ -8,7 +8,7 @@ plugins {
 apply plugin: SetEventuateDatabasePlugin
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation project(":eventuate-tram-sagas-quarkus-common")
 
     testImplementation "io.eventuate.common:eventuate-common-quarkus-jdbc:$eventuateCommonQuarkusVersion"

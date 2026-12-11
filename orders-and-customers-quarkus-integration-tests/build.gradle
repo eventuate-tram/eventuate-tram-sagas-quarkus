@@ -7,7 +7,7 @@ plugins {
 apply plugin: SetEventuateDatabasePlugin
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation project(":orders-and-customers-quarkus")
 
     testImplementation "io.eventuate.common:eventuate-common-quarkus-jdbc-test-configuration:$eventuateCommonQuarkusVersion"
